@@ -6,6 +6,7 @@ on:
     paths: ['.github/workflows/test-pages.yml']
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -53,6 +54,24 @@ jobs:
         with:
           path: site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify artifact is visible before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false)] | length"); then
+              if [ "$count" = 1 ]; then
+                echo "Verified exactly one artifact: $ARTIFACT_NAME"
+                sleep 5
+                exit 0
+              fi
+            fi
+            echo "Artifact not yet visible (attempt $attempt/12)"
+            sleep 5
+          done
+          echo "::error::Pages artifact is not visible in the workflow API"
+          exit 1
       - name: Deploy test site
         id: deployment
         uses: actions/deploy-pages@v4
