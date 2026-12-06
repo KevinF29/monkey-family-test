@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: KevinF29/monkey-family
-          ref: optimisation-medias
+          ref: optimisation-requetes
           persist-credentials: false
           path: source
       - name: Prepare public site
@@ -33,6 +33,21 @@ jobs:
           touch site/.nojekyll
           test -f site/index.html
           test -f site/sw.js
+      - name: Validate JavaScript before deployment
+        run: |
+          cd site
+          for f in casino.js cloud.js degaine.js duel.js sw.js; do node --check "$f"; done
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          let count = 0;
+          for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+            if (/\bsrc\s*=/.test(match[1]) || /type\s*=\s*["'](?:module|application\/json|importmap)/.test(match[1]) || !match[2].trim()) continue;
+            new Function(match[2]); count++;
+          }
+          if (!count) throw new Error('No inline scripts found');
+          console.log('Validated inline scripts:', count);
+          NODE
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
