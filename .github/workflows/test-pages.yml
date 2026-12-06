@@ -1,0 +1,42 @@
+name: Publish Monkey Family test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: test-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch optimized game
+        uses: actions/checkout@v4
+        with:
+          repository: KevinF29/monkey-family
+          ref: optimisation-medias
+          persist-credentials: false
+          path: source
+      - name: Prepare public site
+        run: |
+          mkdir -p site
+          git -C source archive HEAD | tar -x -C site
+          rm -rf site/.github
+          touch site/.nojekyll
+          test -f site/index.html
+          test -f site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy test site
+        id: deployment
+        uses: actions/deploy-pages@v4
