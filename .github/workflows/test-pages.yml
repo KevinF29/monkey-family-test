@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: KevinF29/monkey-family
-          ref: optimisation-requetes
+          ref: miniatures-classeur
           persist-credentials: false
           path: source
       - name: Prepare public site
@@ -37,7 +37,7 @@ jobs:
       - name: Validate JavaScript before deployment
         run: |
           cd site
-          for f in casino.js cloud.js degaine.js duel.js sw.js; do node --check "$f"; done
+          for f in casino.js cloud.js degaine.js duel.js sw.js admin.js pop.js; do node --check "$f"; done
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
