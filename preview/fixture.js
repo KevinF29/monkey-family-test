@@ -1,5 +1,7 @@
 /* Démonstration isolée : aucune identité, aucun réseau, aucune écriture persistante. */
 (() => {
+  document.documentElement.classList.add("mf-in");
+  Object.defineProperty(navigator,"serviceWorker",{value:undefined});
   for (const key of ["localStorage","sessionStorage"]) {
     const data = new Map();
     Object.defineProperty(window,key,{value:{
