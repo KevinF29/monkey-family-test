@@ -49,6 +49,27 @@ jobs:
           if (!count) throw new Error('No inline scripts found');
           console.log('Validated inline scripts:', count);
           NODE
+      - name: Fetch preview configuration
+        uses: actions/checkout@v4
+        with:
+          path: preview-config
+          persist-credentials: false
+      - name: Fetch pinned Pop-Culture cinema candidate
+        uses: actions/checkout@v4
+        with:
+          repository: KevinF29/monkey-family
+          ref: a6345187ffbe35cd75e0ca5ed2fef979483943d8
+          persist-credentials: false
+          path: cinema-source
+      - name: Test cinematics and build isolated preview
+        run: |
+          (cd cinema-source && node --test tests/pop-cinema.test.cjs)
+          python3 preview-config/preview/prepare.py cinema-source site/cinema
+          node --check site/cinema/app/fixture.js
+          test ! -f site/cinema/app/cloud.js
+          test ! -f site/cinema/app/config.js
+          test ! -f site/cinema/app/sw.js
+          test -f site/cinema/app/packs/pop-cinema-v1/ultime-secrete.mp4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
