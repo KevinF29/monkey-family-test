@@ -11,7 +11,7 @@ html = (source / "index.html").read_text()
 # No production client, no auth, no service-worker registration, no manifest.
 for name in ("lib/supabase.js", "config.js", "cloud.js"):
     html = html.replace(f'<script src="{name}"></script>', "")
-html = re.sub(r'<link[^>]*rel=["']manifest["'][^>]*>', "", html, flags=re.I)
+html = re.sub(r'<link[^>]*rel=["\']manifest["\'][^>]*>', "", html, flags=re.I)
 html = re.sub(r'if\("serviceWorker" in navigator\)window.addEventListener\("load",\(\)=>navigator.serviceWorker.register\("sw.js"\).catch\(\(\)=>\{\}\)\);', "", html)
 csp = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https: http:; style-src 'unsafe-inline' https: http:; img-src https: http: data: blob:; media-src https: http: blob:; font-src https: http: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"><script src="fixture.js?v=3.1"></script>"""
 html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+csp, html, count=1, flags=re.I)
