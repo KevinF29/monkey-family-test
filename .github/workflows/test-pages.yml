@@ -58,7 +58,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: KevinF29/monkey-family
-          ref: a4016b4550551cb609971d9e9aa818b9e353741e
+          ref: 8aa013a18ea34716acbf387ff456bfa65b9bfbc8
           persist-credentials: false
           path: cinema-source
       - name: Test cinematics and build isolated preview
@@ -70,6 +70,7 @@ jobs:
           test ! -f site/cinema/app/config.js
           test ! -f site/cinema/app/sw.js
           test -f site/cinema/app/packs/pop-cinema-v1/ultime-secrete.mp4
+          test -f site/cinema/app/packs/pop-cinema-v1/booster-v5-exit.mp4
           for part in v5-geometry-{0,1,2}.js v5-textures-{0,1}.js; do test -f "site/cinema/app/packs/pop-cinema-v1/$part"; done
           test -f site/cinema/app/pop-booster-v5.js
       - uses: actions/configure-pages@v5
