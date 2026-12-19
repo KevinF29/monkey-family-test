@@ -58,7 +58,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: KevinF29/monkey-family
-          ref: ba7e173e7612198aabe4b478b5ae0b9be91b8a87
+          ref: 9a1b0bc443a4c943a15ec76b9a7900c150dcc658
           persist-credentials: false
           path: cinema-source
       - name: Test cinematics and build isolated preview

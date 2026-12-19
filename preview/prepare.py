@@ -13,10 +13,10 @@ for name in ("lib/supabase.js", "config.js", "cloud.js"):
     html = html.replace(f'<script src="{name}"></script>', "")
 html = re.sub(r'<link[^>]*rel=["\']manifest["\'][^>]*>', "", html, flags=re.I)
 html = re.sub(r'if\("serviceWorker" in navigator\)window.addEventListener\("load",\(\)=>navigator.serviceWorker.register\("sw.js"\).catch\(\(\)=>\{\}\)\);', "", html)
-csp = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https: http:; style-src 'unsafe-inline' https: http:; img-src https: http: data: blob:; media-src https: http: blob:; font-src https: http: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"><script src="fixture.js?v=3.1"></script>"""
+csp = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https: http:; style-src 'unsafe-inline' https: http:; img-src https: http: data: blob:; media-src https: http: blob:; font-src https: http: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"><script src="fixture.js?v=3.2"></script>"""
 html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+csp, html, count=1, flags=re.I)
 assert 'src="cloud.js"' not in html and 'src="config.js"' not in html and 'serviceWorker.register' not in html
-html = html.replace('src="pop-cinema.js"', 'src="pop-cinema.js?v=3.1"').replace('src="pop.js"', 'src="pop.js?v=3.1"')
+html = html.replace('src="pop-cinema.js"', 'src="pop-cinema.js?v=3.2"').replace('src="pop.js"', 'src="pop.js?v=3.2"')
 (app / "index.html").write_text(html)
 shutil.copy2(pathlib.Path(__file__).with_name("fixture.js"), app / "fixture.js")
-(dest / "index.html").write_text('''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monkey Family — Test Pop-Culture</title><style>html,body{margin:0;background:#100820;height:100%;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style></head><body><iframe title="Test isolé Monkey Family" src="app/index.html?v=3.1" sandbox="allow-scripts" allow="autoplay"></iframe></body></html>''')
+(dest / "index.html").write_text('''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monkey Family — Test Pop-Culture</title><style>html,body{margin:0;background:#100820;height:100%;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style></head><body><iframe title="Test isolé Monkey Family" src="app/index.html?v=3.2" sandbox="allow-scripts" allow="autoplay"></iframe></body></html>''')
