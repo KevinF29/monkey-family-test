@@ -28,8 +28,11 @@
   document.addEventListener("DOMContentLoaded",()=>{
     const bar=document.createElement("section");
     bar.style.cssText="position:sticky;top:0;z-index:10000;background:#21113b;color:white;padding:10px;text-align:center;border-bottom:1px solid #7957aa;font:14px system-ui";
-    bar.innerHTML='<strong>TEST POP-CULTURE V4.3 · cartes fictives · hors Supabase</strong><div style="display:flex;justify-content:center;gap:8px;margin-top:8px"><button type="button" class="btn" data-demo="A">Booster A</button><button type="button" class="btn" data-demo="B">Booster B</button></div><div id="demo-message" role="status"></div>';
+    bar.innerHTML='<strong>TEST POP-CULTURE V4.4 · cartes fictives · hors Supabase</strong><div style="display:flex;justify-content:center;gap:8px;margin-top:8px"><button type="button" class="btn" data-demo="A">Booster A</button><button type="button" class="btn" data-demo="B">Booster B</button></div><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px"><span>Booster :</span><button type="button" class="btn" data-mode="2d" aria-pressed="false" style="padding:6px 16px;min-height:0">2D</button><button type="button" class="btn" data-mode="3d" aria-pressed="true" style="padding:6px 16px;min-height:0">3D</button></div><div id="demo-message" role="status"></div>';
     document.body.prepend(bar);
+    const preference=document.getElementById("three3d"),modeButtons=bar.querySelectorAll("[data-mode]");
+    const syncMode=()=>modeButtons.forEach(b=>{const on=!!preference?.checked===(b.dataset.mode==="3d");b.setAttribute("aria-pressed",String(on));b.style.background=on?"#ffd77c":"#f5f2fa";b.style.color="#21113b";b.disabled=b.dataset.mode==="3d"&&!!preference?.disabled;});
+    if(preference){modeButtons.forEach(b=>b.onclick=()=>{const use=b.dataset.mode==="3d";if(!b.disabled&&preference.checked!==use){preference.checked=use;preference.dispatchEvent(new Event("change"));}syncMode();});preference.addEventListener("change",syncMode);syncMode();}
     let selected=false;
     bar.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
       selected=true;
