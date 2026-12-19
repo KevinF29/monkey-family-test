@@ -28,7 +28,7 @@
   document.addEventListener("DOMContentLoaded",()=>{
     const bar=document.createElement("section");
     bar.style.cssText="position:sticky;top:0;z-index:10000;background:#21113b;color:white;padding:10px;text-align:center;border-bottom:1px solid #7957aa;font:14px system-ui";
-    bar.innerHTML='<strong>TEST POP-CULTURE V2 · cartes fictives · hors Supabase</strong><div style="display:flex;justify-content:center;gap:8px;margin-top:8px"><button type="button" class="btn" data-demo="A">Booster A</button><button type="button" class="btn" data-demo="B">Booster B</button></div><div id="demo-message" role="status"></div>';
+    bar.innerHTML='<strong>TEST POP-CULTURE V3 · cartes fictives · hors Supabase</strong><div style="display:flex;justify-content:center;gap:8px;margin-top:8px"><button type="button" class="btn" data-demo="A">Booster A</button><button type="button" class="btn" data-demo="B">Booster B</button></div><div id="demo-message" role="status"></div>';
     document.body.prepend(bar);
     bar.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
       const ok=window.MF_TEST_POP_PACK?.(b.dataset.demo);
